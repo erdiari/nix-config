@@ -137,6 +137,10 @@ hl.config({
     },
 })
 
+-- Noctalia-generated colours (hypr/noctalia.lua); override the border colours
+-- above. Guarded because the file only exists after the shell first renders it.
+pcall(function() require("noctalia").apply_theme() end)
+
 hl.curve("myBezier", {
     type = "bezier",
     points = { { 0.05, 0.9 }, { 0.1, 1.05 } },

@@ -39,7 +39,6 @@ let
       desktop
       documents
       media
-      stylix
     ]);
 in
 {

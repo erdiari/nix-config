@@ -31,7 +31,7 @@ in
 }
 ```
 
-- Name aspects after the capability (`networking`, `stylix`, `kernelSchedulers`),
+- Name aspects after the capability (`networking`, `noctalia`, `kernelSchedulers`),
   not the file path.
 - Keep it self-contained: set its options and import its external flake modules.
 - No `my.<aspect>.enable` options. Import it or don't.
@@ -44,7 +44,7 @@ An aspect may import other aspects it directly depends on:
 { self, ... }:
 {
   flake.nixosModules.desktop = {
-    imports = [ self.nixosModules.networking self.nixosModules.stylix ];
+    imports = [ self.nixosModules.networking self.nixosModules.noctalia ];
   };
 }
 ```

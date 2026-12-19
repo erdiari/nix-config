@@ -29,6 +29,7 @@ let
         brightnessctl
         poweralertd
         libreoffice-qt
+        ladybird
         steam-run
         gamemode
         mangohud

@@ -199,6 +199,12 @@
         liberation_ttf
       ];
 
+      fonts.fontconfig.defaultFonts = {
+        monospace = [ "SauceCodePro Nerd Font" ];
+        sansSerif = [ "DejaVu Sans" ];
+        serif = [ "DejaVu Serif" ];
+      };
+
       networking.firewall = {
         enable = true;
         trustedInterfaces = [ "tailscale0" ];
