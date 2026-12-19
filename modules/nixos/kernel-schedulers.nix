@@ -18,20 +18,20 @@ let
       # Ryzen 5 3600 is x86-64-v3 (Zen 2); x86-64-v4 and Zen 4 kernels would not boot.
       boot.kernelPackages = schedulerKernels.schedExt;
 
-      services.scx = {
+      services.scx-loader = {
         enable = true;
-        scheduler = "scx_lavd";
+        config.default_sched = "scx_lavd";
       };
 
       specialisation = {
         bore.configuration = {
           boot.kernelPackages = lib.mkForce schedulerKernels.bore;
-          services.scx.enable = lib.mkForce false;
+          services.scx-loader.enable = lib.mkForce false;
         };
 
         rt.configuration = {
           boot.kernelPackages = lib.mkForce schedulerKernels.rt;
-          services.scx.enable = lib.mkForce false;
+          services.scx-loader.enable = lib.mkForce false;
         };
       };
     };

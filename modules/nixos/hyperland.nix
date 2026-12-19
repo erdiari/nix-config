@@ -15,13 +15,20 @@
     services.dbus.packages = [ pkgs.gcr_4 ];
     services.xserver.updateDbusEnvironment = true;
 
+    # Zen (flatpak) reads light/dark from the portal Settings interface.
+    # The KDE backend answers from kdeglobals, which Noctalia doesn't update,
+    # so the browser chrome and its icons disagree with the shell. Answer
+    # Settings from the gtk backend (reads dconf color-scheme) instead.
+    programs.dconf.enable = true;
     xdg.portal = {
       enable = true;
       wlr.enable = true;
       extraPortals = with unstable-pkgs; [
         xdg-desktop-portal-termfilechooser
         kdePackages.xdg-desktop-portal-kde
+        xdg-desktop-portal-gtk
       ];
+      config.common."org.freedesktop.impl.portal.Settings" = [ "gtk" ];
     };
 
     environment.sessionVariables = {

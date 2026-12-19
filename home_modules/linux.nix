@@ -37,11 +37,14 @@
     cliphist
     brightnessctl
     poweralertd
-    libreoffice-qt6-fresh
+    libreoffice-qt
     steam-run
     gamemode
     mangohud
-    (callPackage inputs.creamlinux-installer { })
+    (callPackage "${inputs.creamlinux-installer}/package.nix" {
+      # Upstream still uses the deprecated xorg.* set.
+      xorg = { libX11 = pkgs.libx11; libxcb = pkgs.libxcb; };
+    })
   ];
 
   programs.zsh.shellAliases = {

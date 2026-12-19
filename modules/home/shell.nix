@@ -181,6 +181,7 @@ let
       programs.nushell = {
         enable = true;
         package = unstable-pkgs.nushell;
+        loadSessionVariables = true;
       };
 
       home.packages = with pkgs; [
